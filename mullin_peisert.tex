@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+% hyperref omitted (not in local TeX cache)
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lab}{\ell}
+
+\title{Maximum cliques in Peisert graphs of square order}
+
+% TODO (author): confirm name; add affiliation/e-mail if wanted.
+\author{Xiang Ding}
+
+\date{}
+
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $q\equiv 3\pmod 4$ be a prime power and let $P^*(q^2)$ be the Peisert graph
+of order $q^2$. We prove that every maximum clique of $P^*(q^2)$ is of the form
+$b+c\,\F_q$; in particular, the only maximum clique containing $0$ and $1$ is the
+subfield $\F_q$. This confirms a conjecture of Mullin (2009), which was previously
+known when $q$ is prime and, by a theorem of Asgarli and Yip, when $q=p^n$ with
+$p>8.2n^2$. The proof applies the direction theorem of Ball twice: once to the
+clique in $AG(2,q)$, and once to the product of the clique with itself in
+$AG(2,q^2)$. The second application gives a lower bound for the number of ratios
+of nonzero clique elements. A quartic character sum, in which all translates of a
+ratio are forced to share one common label, gives an incompatible upper bound.
+\end{abstract}
+
+\section{Introduction}
+
+Let $p$ be an odd prime and let $Q=p^{r}$. A subset $A$ of the vertex set of a
+graph is a \emph{clique} if its elements are pairwise adjacent; it is a
+\emph{maximum clique} if it has the largest possible size.
+
+The Paley graph of order $Q\equiv 1\pmod 4$ has vertex set $\F_Q$, two vertices
+being adjacent when their difference is a nonzero square. Van Lint and MacWilliams
+conjectured that, in the Paley graph of order $q^2$, the only maximum clique
+containing $0$ and $1$ is the subfield $\F_q$. This was proved by Blokhuis
+\cite{Blo84}, extended by Sziklai \cite{Szi99} to generalized Paley graphs, and
+reproved by Asgarli and Yip \cite{AY22} and Yip \cite{Yip26}.
+
+Peisert \cite{Pei01} discovered a second infinite family of self-complementary
+arc-transitive graphs. Let $p\equiv 3\pmod 4$, let $r$ be even, and let $g$ be a
+primitive element of $\F_{p^r}$. The \emph{Peisert graph} $P^*(p^r)$ has vertex
+set $\F_{p^r}$, and $x\ne y$ are adjacent if and only if
+\[
+  x-y\in M:=\{g^{j}: j\equiv 0,1 \pmod 4\}.
+\]
+Its isomorphism type does not depend on $g$ \cite{Pei01}. Unlike the Paley case,
+the connection set $M$ is not closed under multiplication, and this is the main
+obstruction to transferring Blokhuis' argument; see \cite[Ch.~3 and 8]{Mul09} and
+\cite[Remark 2.19]{AY22}.
+
+When $q\equiv 3\pmod 4$, the subfield $\F_q$ is a clique of $P^*(q^2)$ of maximum
+size $q$ \cite{KP}. Mullin made the following conjecture.
+
+\begin{theorem}[Conjecture of Mullin {\cite[Ch.~8]{Mul09}}; {\cite[Conj.~2.9]{AY22}}]\label{thm:main}
+Let $q\equiv 3\pmod 4$ be a prime power. Then the only maximum clique containing
+$0$ and $1$ in the Peisert graph $P^*(q^2)$ is the subfield $\F_q$.
+Equivalently, the maximum cliques of $P^*(q^2)$ are exactly the sets $b+c\,\F_q$
+with $b\in\F_{q^2}$ and $c\in M$.
+\end{theorem}
+
+Mullin proved the statement when $q$ is prime \cite[Cor.~3.4]{Mul09}. Asgarli and
+Yip \cite[Thm.~1.4]{AY22} proved it for $q=p^n$ with $p>8.2n^2$, and Xiong and Yip
+\cite{XY26} gave further sufficient conditions of the same large-characteristic
+type for unions of cyclotomic classes. Brouwer, Goryainov, Shalaginov and Yip
+recently wrote that such a classification ``is not known yet for Peisert graphs''
+\cite[\S1.5]{BGSY26}. The purpose of this note is to prove
+Theorem~\ref{thm:main} in full, without any restriction on the characteristic.
+
+\subsection*{Idea of the proof}
+By a theorem of Asgarli and Yip, a maximum clique $W$ through $0$ is an
+$\F_p$-subspace of $\F_{q^2}$. Let $\F_s$ be its field of scalars, so that
+$q=s^m$. We must show $m=1$.
+
+The set of ratios $R=\{x/y: x,y\in W\setminus\{0\}\}$ is, up to the two
+coordinate directions, the set of directions determined by $W\times W$ in the
+affine plane $AG(2,q^2)$. Ball's theorem, applied over $\F_{q^2}$ rather than
+over $\F_q$, then gives $|R|\ge q^2/s-1$.
+
+For an upper bound, note that if $z=x/y\in R\setminus\F_s$, then $x+ay\in W$ for
+all $a\in\F_s$, so the elements $z+a=(x+ay)/y$ all have labels in the connection
+set shifted by the \emph{same} amount $-\mathrm{label}(y)$. Encoding this common
+shift with a quartic character sum, and using Weil's bound, gives
+$|R|\lesssim 2^{2-t}q^2$ with $t\approx\log_2 s$, which contradicts the lower
+bound as soon as $m\ge 3$. Since $m$ is odd, this proves $m=1$.
+
+Recording only that each single ratio lies in $(M\cup\{0\})-(M\cup\{0\})$ loses
+the common shift; for Peisert graphs this weaker information is far too weak,
+because the label set $\{0,1\}-\{0,1\}=\{0,1,3\}$ contains units of $\Z/4$.
+
+\section{Preliminaries}
+
+Throughout, $q=p^n\equiv 3\pmod 4$. Thus $p\equiv 3\pmod 4$ and $n$ is odd. Put
+\[
+  E=\F_q,\qquad K=\F_{q^2},
+\]
+fix a generator $g$ of $K^\times$, and define the \emph{label}
+\[
+  \lab:K^\times\to \Z/4,\qquad \lab(g^{k})=k \bmod 4 .
+\]
+Let $D=\{0,1\}\subset\Z/4$, so that $M=\lab^{-1}(D)$.
+
+\begin{lemma}\label{lem:labels}
+\begin{enumerate}
+\item $\lab(uv)=\lab(u)+\lab(v)$ for $u,v\in K^\times$.
+\item $\lab$ vanishes on $E^\times$; in particular $\lab(-1)=0$ and $M=-M$.
+\item $M$ is the union of the $(q+1)/2$ cosets $cE^\times$ with $\lab(c)\in D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is clear. Since $E^\times=\langle g^{q+1}\rangle$ and $4\mid q+1$, the label
+vanishes on $E^\times$, and $-1\in E^\times$. Hence $\lab$ is constant on each of
+the $q+1$ cosets $g^kE^\times$ ($k\bmod q+1$), where it equals $k\bmod 4$.
+Exactly half of the residues $k\bmod q+1$ satisfy $k\equiv 0,1\pmod 4$.
+\end{proof}
+
+Thus $P^*(q^2)$ is a \emph{Peisert-type graph} in the sense of Asgarli and Yip
+\cite[Def.~1.1, Lemma~2.10]{AY22}, and the following holds.
+
+\begin{theorem}[{Asgarli--Yip \cite[Thm.~1.2]{AY22}}]\label{thm:AY}
+The clique number of $P^*(q^2)$ is $q$, and every maximum clique containing $0$ is
+an $\F_p$-subspace of $K$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:AY} is a direct application of the next theorem in
+$AG(2,q)$. We use the same theorem again in $AG(2,q^2)$.
+
+For a set $U$ of points in $AG(2,Q)=\F_Q^2$, the \emph{directions determined by
+$U$} are the points $[x_1-x_2:y_1-y_2]$ of $\mathbb{P}^1(\F_Q)$ for distinct
+$(x_1,y_1),(x_2,y_2)\in U$. If $|U|=Q$ and $U$ does not determine the vertical
+direction, then $U$ is the graph $\{(x,f(x))\}$ of a function $f:\F_Q\to\F_Q$.
+A set containing the origin is called \emph{$\F_{s}$-linear} if it is an
+$\F_{s}$-subspace of $\F_Q^2$.
+
+\begin{theorem}[{Blokhuis, Ball, Brouwer, Storme, Sz\H{o}nyi \cite{BBBSS}; Ball \cite[Thm.~1.1]{Ball03}}]\label{thm:ball}
+Let $f:\F_Q\to\F_Q$ with $Q=p^r$, and let $N$ be the number of directions determined
+by its graph. Let $\sigma=p^e$ be maximal such that every line with a determined
+direction that meets the graph of $f$ meets it in a multiple of $\sigma$ points.
+Then one of the following holds:
+\begin{enumerate}
+\item $\sigma=1$ and $(Q+3)/2\le N\le Q+1$;
+\item $\F_\sigma$ is a subfield of $\F_Q$ and $Q/\sigma+1\le N\le (Q-1)/(\sigma-1)$;
+\item $\sigma=Q$ and $N=1$.
+\end{enumerate}
+Moreover, if $\sigma>2$, then the graph of $f$ is $\F_\sigma$-linear when $f(0)=0$.
+\end{theorem}
+
+Finally, let $\chi$ be the multiplicative character of $K$ of order $4$ with
+$\chi(g)=i$, extended by $\chi^{0}(0)=1$ and $\chi^{e}(0)=0$ for $e\not\equiv 0$.
+Thus $\chi(u)=i^{\lab(u)}$ for $u\ne0$.
+
+\begin{theorem}[{Weil; see \cite[Thm.~5.41]{LN}}]\label{thm:weil}
+Let $h\in K[z]$ be monic with exactly $d$ distinct roots in $\overline{K}$, and
+assume $h$ is not a fourth power of a polynomial. Then
+$\bigl|\sum_{z\in K}\chi(h(z))\bigr|\le (d-1)q$.
+\end{theorem}
+
+\section{The proof}
+
+Let $W$ be a maximum clique of $P^*(q^2)$ with $0\in W$. By
+Theorem~\ref{thm:AY}, $|W|=q$, $W$ is an additive subgroup of $K$, and
+$W^*:=W\setminus\{0\}\subseteq M$, that is, $\lab(W^*)\subseteq D$.
+
+\subsection{The scalar field}
+Let $F=\{a\in K: aW\subseteq W\}$. This set is closed under addition and
+multiplication and contains $\F_p$. A nonzero $a\in F$ acts injectively on the
+finite set $W$, hence bijectively, so $a^{-1}\in F$. Thus $F=\F_s$ is a subfield,
+and $W$ is an $\F_s$-vector space, say of dimension $m$. Then
+\[
+  q=s^m,\qquad s=p^f,\qquad fm=n .
+\]
+As $n$ is odd, $f$ and $m$ are odd, and so $s\equiv 3\pmod 4$. In particular
+$s=3$ or $s\ge 7$.
+
+If $m=1$, then $W=c\,\F_q$ for any $c\in W^*$, and $\lab(c)\in D$. Conversely, by
+Lemma~\ref{lem:labels}, $c\,\F_q$ is a clique whenever $\lab(c)\in D$, since all
+differences lie in $cE^\times$. Translating, the maximum cliques are exactly the
+sets $b+c\,\F_q$ with $c\in M$, and the only one containing $0$ and $1$ is $\F_q$.
+Hence Theorem~\ref{thm:main} follows from
+\begin{equation}\label{eq:goal}
+  m=1 .
+\end{equation}
+We assume $m\ge 3$ and derive a contradiction.
+
+\subsection{Lower bound for the number of ratios}
+Let
+\[
+  R=\{x/y:\ x,y\in W^*\}\subseteq K^\times .
+\]
+
+\begin{proposition}\label{prop:lower}
+$|R|\ge q^2/s-1$.
+\end{proposition}
+
+\begin{proof}
+Consider $P=W\times W\subseteq K^2=AG(2,q^2)$, a set of $q^2$ points containing
+the origin. Since $P$ is a group, the differences of distinct points of $P$ are
+exactly the nonzero vectors $(x,y)\in P$. Such a vector gives the direction
+$[1:0]$ if $y=0$, the direction $[0:1]$ if $x=0$, and the direction $[x/y:1]$
+otherwise. Hence $P$ determines exactly $N=|R|+2$ directions. Since
+$N\le (q-1)^2+2<q^2+1$, some direction is not determined.
+
+Choose $\varphi\in GL_2(K)$ mapping a non-determined direction to the vertical
+direction. Then $\varphi(P)$ determines $N$ directions, none vertical, so
+$\varphi(P)$ is the graph of a function $f:K\to K$ with $f(0)=0$. Since $\varphi$
+is $K$-linear,
+\[
+  \{a\in K: a\varphi(P)\subseteq\varphi(P)\}
+  =\{a\in K: aP\subseteq P\}=\{a\in K: aW\subseteq W\}=\F_s .
+\]
+
+Let $\sigma$ be as in Theorem~\ref{thm:ball}. Let $L$ be a line with a
+determined direction $\langle w\rangle$ through a point $u\in\varphi(P)$. Then
+$L\cap\varphi(P)=u+(Kw\cap\varphi(P))$, and $Kw\cap\varphi(P)$ is an
+$\F_s$-subspace. It is nonzero because the direction is determined. Hence
+$|L\cap\varphi(P)|$ is a positive power of $s$, and therefore $\sigma\ge s\ge3$.
+Case (1) of Theorem~\ref{thm:ball} is excluded since $\sigma>1$. Case (3) is
+excluded since $N\ge 3$ (the directions $[1:0]$, $[0:1]$, $[1:1]$ occur).
+
+So case (2) holds, and $N\ge q^2/\sigma+1$. Since $\sigma>2$, the graph
+$\varphi(P)$ is $\F_\sigma$-linear, so $\F_\sigma\subseteq\F_s$ and $\sigma\le s$.
+Therefore $\sigma=s$ and $|R|=N-2\ge q^2/s-1$.
+\end{proof}
+
+\subsection{Upper bound: a common label for all translates}
+Fix an integer $t$ with $2\le t\le s+1$ and a set $A\subseteq\F_s$ with
+$|A|=t-1$. For $j\in\Z/4$ and $u\in K$ put
+\[
+  \phi_j(u)=
+  \begin{cases}
+    \mathbf 1_D\bigl(j+\lab(u)\bigr), & u\ne0,\\[2pt]
+    1/2, & u=0,
+  \end{cases}
+  \qquad
+  \Phi(z)=\sum_{j\in\Z/4}\mathbf 1_D(j)\prod_{a\in A}\phi_j(z+a)\qquad(z\in K).
+\]
+Clearly $\Phi\ge0$.
+
+\begin{lemma}\label{lem:common}
+If $z\in R\setminus\F_s$, then $\Phi(z)\ge 1$.
+\end{lemma}
+
+\begin{proof}
+Write $z=x/y$ with $x,y\in W^*$, and put $j=\lab(y)\in D$. For $a\in A$ we have
+$x+ay\in W$ because $W$ is an $\F_s$-space, and $x+ay\ne0$ because $z\ne -a$.
+Hence $\lab(x+ay)\in D$. Since $z+a=(x+ay)/y$, we get
+$j+\lab(z+a)=\lab(x+ay)\in D$. So the summand with this $j$ equals $1$.
+\end{proof}
+
+Since $R\cap\F_s\subseteq\F_s^\times$, Lemma~\ref{lem:common} gives
+\begin{equation}\label{eq:RPhi}
+  |R|\le (s-1)+\sum_{z\in K}\Phi(z).
+\end{equation}
+
+We expand $\Phi$ in characters of $\Z/4$. We have
+$\mathbf 1_D(j)=\sum_{e\in\Z/4}c_e\,i^{ej}$ with
+\[
+  c_0=\tfrac12,\qquad c_1=\tfrac{1-i}{4},\qquad c_2=0,\qquad c_3=\tfrac{1+i}{4}.
+\]
+For $u\ne0$ we have $\phi_j(u)=\sum_e c_e i^{ej}\chi^e(u)$. The same formula holds
+for $u=0$, by the convention $\chi^e(0)=0$ for $e\ne0$. Write $B=A\cup\{\infty\}$,
+where the index $\infty$ refers to the factor $\mathbf 1_D(j)$. Multiplying out and
+summing over $j$ gives
+\[
+  \Phi(z)=\sum_{\epsilon}w(\epsilon)\prod_{a\in A}\chi^{e_a}(z+a),\qquad
+  w(\epsilon)=4\prod_{b\in B}c_{e_b}.
+\]
+Here $\epsilon=(e_b)_{b\in B}\in(\Z/4)^B$ runs over the vectors with
+$\sum_{b}e_b=0$ in $\Z/4$.
+
+The zero vector contributes $4\cdot2^{-t}q^2=2^{2-t}q^2$ to
+$\sum_z\Phi(z)$. Let $\epsilon\ne0$ with $w(\epsilon)\ne0$. Then every
+$e_b\in\{0,1,3\}$, and some $e_a$ with $a\in A$ is nonzero, since $e_\infty$ alone
+cannot be nonzero. So
+\[
+  S(\epsilon):=\sum_{z\in K}\prod_{a\in A}\chi^{e_a}(z+a)
+  =\sum_{z\in K}\chi\Bigl(\prod_{a:\,e_a\ne0}(z+a)^{e_a}\Bigr).
+\]
+The polynomial inside has between $1$ and $t-1$ distinct roots, each of multiplicity
+$1$ or $3$, so it is not a fourth power. Theorem~\ref{thm:weil} gives
+$|S(\epsilon)|\le(t-2)q$. Moreover, with $L:=\frac{1+\sqrt2}{2}$,
+orthogonality in $\Z/4$ gives
+\[
+  \sum_{\epsilon\ne 0}|w(\epsilon)|
+  =\sum_{k\in\Z/4}\Bigl(\sum_{e}|c_e|\,i^{ke}\Bigr)^{t}-4\cdot2^{-t}
+  =L^t+\Bigl(\tfrac12-\tfrac1{\sqrt2}\Bigr)^t-2\cdot2^{-t}\le L^t,
+\]
+because $\sum_e|c_e|i^{ke}=\frac12+\frac1{\sqrt2}\cos\frac{\pi k}{2}$ takes the
+values $L,\frac12,\frac12-\frac1{\sqrt2},\frac12$ for $k=0,1,2,3$. We obtain:
+
+\begin{proposition}\label{prop:upper}
+For every $2\le t\le s+1$,
+\[
+  |R|\le (s-1)+2^{2-t}q^2+(t-2)\,L^t\,q,\qquad L=\tfrac{1+\sqrt2}{2}.
+\]
+\end{proposition}
+
+\subsection{Conclusion}
+Combining Propositions~\ref{prop:lower} and~\ref{prop:upper} and multiplying by
+$s/q^2$, we get
+\begin{equation}\label{eq:key}
+  1\ \le\ \frac{s^2}{q^2}+s\,2^{2-t}+(t-2)\,L^t\,\frac{s}{q}
+\end{equation}
+for every $2\le t\le s+1$. Recall that $q=s^m$ with $m\ge3$, so $s/q\le s^{-2}$ and
+$s^2/q^2\le s^{-4}$. Numerically, $L^6<3.094$ and $L^7<3.735$.
+
+\medskip\noindent\emph{Case $s\ge7$.} Take $t=\lceil\log_2(8s)\rceil$. Then
+$6\le t\le s+1$ and $s\,2^{2-t}\le\frac12$, while $s^2/q^2\le 7^{-4}<0.001$.
+\begin{itemize}
+\item If $s=7$, then $t=6$, and the last term of \eqref{eq:key} is at most
+  $4L^6/49<0.26$.
+\item If $s\ge 11$, then $t\ge7$. Since $2^{t-1}<8s$, we have $s>2^{t-4}$, so the
+  last term is less than $\psi(t):=(t-2)L^t/4^{t-4}$. For $t\ge7$,
+  \[
+    \frac{\psi(t+1)}{\psi(t)}=\frac{(t-1)L}{4(t-2)}\le\frac{6L}{20}<1,
+  \]
+  hence $\psi(t)\le\psi(7)=5L^7/64<0.30$.
+\end{itemize}
+In both cases the right side of \eqref{eq:key} is less than
+$0.001+0.5+0.30<1$, a contradiction.
+
+\medskip\noindent\emph{Case $s=3$.} Here $q=3^m\ge27$. Take $A=\F_3$, so $t=4$
+and $B$ has four elements. The nonzero vectors $\epsilon$ with $w(\epsilon)\ne0$
+have entries in $\{0,\pm1\}$, and their nonzero entries sum to $0$ modulo $4$.
+\begin{itemize}
+\item \emph{Two nonzero entries}, equal to $1$ and $-1$. Then
+  $w(\epsilon)=4\cdot\frac14\,c_1c_3=\frac18>0$. If one of the two positions is
+  $\infty$, then $S(\epsilon)=\sum_z\chi^{\pm1}(z+a)=0$. If both are finite, say
+  $e_a=1$ and $e_{a'}=-1$, then
+  \[
+    S(\epsilon)=\sum_{z\ne -a'}\chi\Bigl(\frac{z+a}{z+a'}\Bigr)
+    =\sum_{v\in K\setminus\{1\}}\chi(v)=-1,
+  \]
+  since $v=1+(a-a')/(z+a')$ runs over $K\setminus\{1\}$. Hence these terms
+  contribute a real number $\le0$.
+\item \emph{Four nonzero entries}, with sum $4$, $0$ or $-4$. There are
+  $1+6+1=8$ such vectors, each with $|w(\epsilon)|=4|c_1|^4=\frac1{16}$. All
+  three finite positions are nonzero, so $|S(\epsilon)|\le 2q$ by
+  Theorem~\ref{thm:weil}. In total they contribute at most
+  $8\cdot\frac1{16}\cdot 2q=q$ in absolute value.
+\end{itemize}
+Since $\sum_z\Phi(z)$ is real, \eqref{eq:RPhi} gives
+$|R|\le 2+\frac{q^2}{4}+q$. Proposition~\ref{prop:lower} gives
+$|R|\ge\frac{q^2}{3}-1$. Hence $q^2/12\le q+3$, which is false for $q\ge27$.
+
+Both cases contradict $m\ge3$. Since $m$ is odd, $m=1$. This proves
+\eqref{eq:goal} and Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The argument uses the hypothesis $q\equiv 3\pmod 4$ in two places. First, it
+makes the label constant on $E^\times$, which is needed for
+Theorem~\ref{thm:AY}. Second, it forces $m$ to be odd. The estimates above are
+used only for $m\ge3$; the case $m=2$ cannot occur.
+\end{remark}
+
+\section*{Use of AI}
+The proof in this note was found by an AI system (OpenAI GPT-6.3 Astra, via
+Codex) while working on a related problem. The manuscript was prepared with the
+assistance of Claude (Anthropic, Claude Opus 5.5), which also re-derived and
+checked each step. The author directed the project and takes full
+responsibility for the content. AI systems are not authors of this note.
+% TODO (author): before making this public, add "has checked the argument"
+% to the sentence above once the author has personally gone through the proof.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AY22}
+S.~Asgarli and C.~H.~Yip,
+\emph{Van Lint--MacWilliams' conjecture and maximum cliques in Cayley graphs over finite fields},
+J. Combin. Theory Ser. A \textbf{192} (2022), Paper No. 105667.
+
+\bibitem{Ball03}
+S.~Ball,
+\emph{The number of directions determined by a function over a finite field},
+J. Combin. Theory Ser. A \textbf{104} (2003), 341--350.
+
+\bibitem{BBBSS}
+A.~Blokhuis, S.~Ball, A.~E.~Brouwer, L.~Storme and T.~Sz\H{o}nyi,
+\emph{On the number of slopes of the graph of a function defined on a finite field},
+J. Combin. Theory Ser. A \textbf{86} (1999), 187--196.
+
+\bibitem{Blo84}
+A.~Blokhuis,
+\emph{On subsets of $GF(q^2)$ with square differences},
+Indag. Math. \textbf{46} (1984), 369--372.
+
+\bibitem{BGSY26}
+A.~E.~Brouwer, S.~Goryainov, L.~Shalaginov and C.~H.~Yip,
+\emph{Cliques in Paley graphs of square order and in Peisert graphs},
+Des. Codes Cryptogr. \textbf{94} (2026), Paper No. 101; arXiv:2503.09914.
+
+\bibitem{KP}
+A.~Kisielewicz and W.~Peisert,
+\emph{Pseudo-random properties of self-complementary symmetric graphs},
+J. Graph Theory \textbf{47} (2004), 310--316.
+
+\bibitem{LN}
+R.~Lidl and H.~Niederreiter,
+\emph{Finite Fields}, 2nd ed.,
+Encyclopedia Math. Appl. \textbf{20}, Cambridge University Press, 1997.
+
+\bibitem{Mul09}
+N.~Mullin,
+\emph{Self-complementary arc-transitive graphs and their imposters},
+Master's thesis, University of Waterloo, 2009.
+
+\bibitem{Pei01}
+W.~Peisert,
+\emph{All self-complementary symmetric graphs},
+J. Algebra \textbf{240} (2001), 209--229.
+
+\bibitem{Szi99}
+P.~Sziklai,
+\emph{On subsets of $GF(q^2)$ with $d$th power differences},
+Discrete Math. \textbf{208/209} (1999), 547--555.
+
+\bibitem{XY26}
+M.~Xiong and C.~H.~Yip,
+\emph{Extensions of the Carlitz--McConnel and Blokhuis--Sziklai theorems for unions of cyclotomic classes},
+Bull. Lond. Math. Soc. \textbf{58} (2026), Paper No. e70553; arXiv:2604.04126.
+
+\bibitem{Yip26}
+C.~H.~Yip,
+\emph{Van Lint--MacWilliams' conjecture and maximum cliques in Cayley graphs over finite fields, II},
+J. Combin. Theory Ser. A \textbf{221} (2026), Paper No. 106162; arXiv:2505.04061.
+
+\end{thebibliography}
+
+\end{document}
