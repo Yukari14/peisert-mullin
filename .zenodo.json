@@ -5,7 +5,8 @@
   "description": "<p>Let q ≡ 3 (mod 4) be a prime power. We prove that every maximum clique of the Peisert graph of order q<sup>2</sup> is an affine image b + cF<sub>q</sub> of the subfield F<sub>q</sub>; in particular the only maximum clique containing 0 and 1 is F<sub>q</sub> itself. This confirms a conjecture of Mullin. It was previously known for q prime and, by work of Asgarli and Yip, for q = p<sup>n</sup> with p &gt; 8.2n<sup>2</sup>.</p>",
   "creators": [
     {
-      "name": "Ding, Xiang"
+      "name": "Ding, Xiang",
+      "affiliation": "National University of Singapore"
     }
   ],
   "keywords": [
