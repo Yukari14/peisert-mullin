@@ -1,0 +1,10 @@
+{
+  "title": "Maximum cliques in Peisert graphs of square order",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For every prime power q ≡ 3 (mod 4), every maximum clique of the Peisert graph of order q<sup>2</sup> is of the form b + cF<sub>q</sub>; in particular the only maximum clique containing 0 and 1 is the subfield F<sub>q</sub>. This confirms a conjecture of Mullin (2009), previously known for q prime and, by Asgarli and Yip, for q = p<sup>n</sup> with p &gt; 8.2n<sup>2</sup>. Preprint, not peer reviewed. The use of AI tools is described in the paper.</p>",
+  "creators": [{"name": "Ding, Xiang"}],
+  "keywords": ["Peisert graph", "maximum clique", "finite fields", "directions", "character sums", "Mullin conjecture"],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}
