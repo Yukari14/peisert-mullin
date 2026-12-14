@@ -21,38 +21,37 @@
 % TODO (author): confirm name; add affiliation/e-mail if wanted.
 \author{Xiang Ding}
 
-\date{}
-
-
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $q\equiv 3\pmod 4$ be a prime power and let $P^*(q^2)$ be the Peisert graph
-of order $q^2$. We prove that every maximum clique of $P^*(q^2)$ is of the form
-$b+c\,\F_q$; in particular, the only maximum clique containing $0$ and $1$ is the
-subfield $\F_q$. This confirms a conjecture of Mullin (2009), which was previously
-known when $q$ is prime and, by a theorem of Asgarli and Yip, when $q=p^n$ with
-$p>8.2n^2$. The proof applies the direction theorem of Ball twice: once to the
-clique in $AG(2,q)$, and once to the product of the clique with itself in
-$AG(2,q^2)$. The second application gives a lower bound for the number of ratios
-of nonzero clique elements. A quartic character sum, in which all translates of a
-ratio are forced to share one common label, gives an incompatible upper bound.
+Let $q\equiv 3\pmod 4$ be a prime power. We prove that every maximum clique of
+the Peisert graph of order $q^2$ is an affine image $b+c\,\F_q$ of the subfield
+$\F_q$; in particular, the only maximum clique containing $0$ and $1$ is $\F_q$
+itself. This confirms a conjecture of Mullin. It was previously known for $q$
+prime and, by work of Asgarli and Yip, for $q=p^n$ with $p>8.2n^2$. The proof
+applies Ball's theorem on directions to the product of the clique with itself,
+viewed in the affine plane over $\F_{q^2}$, and combines it with a quartic
+character sum estimate.
 \end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Peisert graph, maximum clique, directions, character sums, finite fields.
+
+\noindent\textbf{MSC 2020:} 05C69; 11T24, 51E15.
 
 \section{Introduction}
 
-Let $p$ be an odd prime and let $Q=p^{r}$. A subset $A$ of the vertex set of a
-graph is a \emph{clique} if its elements are pairwise adjacent; it is a
-\emph{maximum clique} if it has the largest possible size.
-
-The Paley graph of order $Q\equiv 1\pmod 4$ has vertex set $\F_Q$, two vertices
-being adjacent when their difference is a nonzero square. Van Lint and MacWilliams
+A \emph{clique} in a graph is a set of pairwise adjacent vertices, and a
+\emph{maximum clique} is a clique of the largest possible size. For a prime power
+$Q\equiv 1\pmod 4$, the Paley graph of order $Q$ has vertex set $\F_Q$, two
+vertices being adjacent when their difference is a nonzero square. Van Lint and MacWilliams
 conjectured that, in the Paley graph of order $q^2$, the only maximum clique
 containing $0$ and $1$ is the subfield $\F_q$. This was proved by Blokhuis
-\cite{Blo84}, extended by Sziklai \cite{Szi99} to generalized Paley graphs, and
-reproved by Asgarli and Yip \cite{AY22} and Yip \cite{Yip26}.
+\cite{Blo84} and extended by Sziklai \cite{Szi99} to generalized Paley graphs;
+new proofs were given by Asgarli and Yip \cite{AY22} and by Yip \cite{Yip26}.
 
 Peisert \cite{Pei01} discovered a second infinite family of self-complementary
 arc-transitive graphs. Let $p\equiv 3\pmod 4$, let $r$ be even, and let $g$ be a
@@ -69,22 +68,23 @@ obstruction to transferring Blokhuis' argument; see \cite[Ch.~3 and 8]{Mul09} an
 When $q\equiv 3\pmod 4$, the subfield $\F_q$ is a clique of $P^*(q^2)$ of maximum
 size $q$ \cite{KP}. Mullin made the following conjecture.
 
-\begin{theorem}[Conjecture of Mullin {\cite[Ch.~8]{Mul09}}; {\cite[Conj.~2.9]{AY22}}]\label{thm:main}
+\begin{theorem}[Mullin's conjecture {\cite[Ch.~8]{Mul09}}, {\cite[Conj.~2.9]{AY22}}]\label{thm:main}
 Let $q\equiv 3\pmod 4$ be a prime power. Then the only maximum clique containing
 $0$ and $1$ in the Peisert graph $P^*(q^2)$ is the subfield $\F_q$.
 Equivalently, the maximum cliques of $P^*(q^2)$ are exactly the sets $b+c\,\F_q$
 with $b\in\F_{q^2}$ and $c\in M$.
 \end{theorem}
 
-Mullin proved the statement when $q$ is prime \cite[Cor.~3.4]{Mul09}. Asgarli and
+When $q$ is prime, the statement follows from R\'edei's theorem on directions,
+as observed by Mullin \cite[Cor.~3.4]{Mul09}. Asgarli and
 Yip \cite[Thm.~1.4]{AY22} proved it for $q=p^n$ with $p>8.2n^2$, and Xiong and Yip
 \cite{XY26} gave further sufficient conditions of the same large-characteristic
 type for unions of cyclotomic classes. Brouwer, Goryainov, Shalaginov and Yip
 recently wrote that such a classification ``is not known yet for Peisert graphs''
-\cite[\S1.5]{BGSY26}. The purpose of this note is to prove
-Theorem~\ref{thm:main} in full, without any restriction on the characteristic.
+\cite[\S1.5]{BGSY26}. In this note we prove Theorem~\ref{thm:main} in full,
+with no restriction on the characteristic.
 
-\subsection*{Idea of the proof}
+\subsection*{Outline of the proof}
 By a theorem of Asgarli and Yip, a maximum clique $W$ through $0$ is an
 $\F_p$-subspace of $\F_{q^2}$. Let $\F_s$ be its field of scalars, so that
 $q=s^m$. We must show $m=1$.
@@ -101,10 +101,10 @@ shift with a quartic character sum, and using Weil's bound, gives
 $|R|\lesssim 2^{2-t}q^2$ with $t\approx\log_2 s$, which contradicts the lower
 bound as soon as $m\ge 3$. Since $m$ is odd, this proves $m=1$.
 
-Recording only that each translate $z+a$ separately has label in
-$\{0,1\}-\{0,1\}=\{0,1,3\}$ loses the common shift. Each translate is then
-excluded with probability $1/4$ instead of $1/2$, which replaces $2^{2-t}$ by
-roughly $(3/4)^{t-1}$; this is too weak for small $s$ (for example $s=3$).
+The common shift is essential. If one only records that each translate $z+a$
+separately has label in $\{0,1\}-\{0,1\}=\{0,1,3\}$, each translate is excluded
+with probability $1/4$ instead of $1/2$, the factor $2^{2-t}$ becomes roughly
+$(3/4)^{t-1}$, and the argument fails for small $s$ such as $s=3$.
 
 \section{Preliminaries}
 
@@ -372,7 +372,7 @@ Theorem~\ref{thm:AY}. Second, it forces $m$ to be odd. The estimates above are
 used only for $m\ge3$; the case $m=2$ cannot occur.
 \end{remark}
 
-\section*{Use of AI}
+\section*{Declaration on the use of AI}
 The proof in this note was found by an AI system (OpenAI GPT-6.3 Astra, via
 Codex) while working on a related problem. The manuscript was prepared with the
 assistance of Claude (Anthropic, Claude Opus 5.5), which also re-derived and
